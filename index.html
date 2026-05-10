@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SUNMOD — Moda & Perfumes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════ */
+:root{
+  --navy:#0d0f1e;
+  --navy2:#131629;
+  --navy3:#1a1d35;
+  --gold:#c9a84c;
+  --gold2:#e8c96b;
+  --gold3:#f5e0a0;
+  --gold-dim:#7a6230;
+  --white:#f8f4ed;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:'Montserrat',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* ═══════════════════════════════
+   CURSOR (solo desktop)
+═══════════════════════════════ */
+#cur,#cur-ring{
+  position:fixed;top:0;left:0;pointer-events:none;
+  border-radius:50%;z-index:9999;transform:translate(-50%,-50%);
+}
+#cur{width:12px;height:12px;background:var(--gold2);mix-blend-mode:difference;transition:width .25s,height .25s}
+#cur-ring{width:38px;height:38px;border:1px solid var(--gold);z-index:9998;transition:transform .32s ease}
+@media(max-width:768px){#cur,#cur-ring{display:none}}
+
+/* ═══════════════════════════════
+   SCROLLBAR
+═══════════════════════════════ */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+
+/* ═══════════════════════════════
+   LOADER
+═══════════════════════════════ */
+#loader{
+  position:fixed;inset:0;background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:10000;transition:opacity .9s,visibility .9s;
+}
+#loader.out{opacity:0;visibility:hidden}
+.ld-logo{width:min(180px,45vw);animation:ldPulse 1.8s ease-in-out infinite}
+.ld-txt{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(.5rem,.8vw,.75rem);letter-spacing:.5em;text-transform:uppercase;
+  color:var(--gold2);margin-top:1.2rem;
+}
+.ld-bar{width:160px;height:1px;background:rgba(201,168,76,.15);margin-top:1.6rem;overflow:hidden}
+.ld-fill{height:100%;width:0;background:var(--gold2);animation:ldFill 2.2s ease forwards}
+@keyframes ldPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.5) drop-shadow(0 0 14px rgba(232,201,107,.4))}}
+@keyframes ldFill{to{width:100%}}
+@keyframes aboutLogoFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+
+/* ═══════════════════════════════
+   NAVBAR
+═══════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 5vw;
+  transition:background .4s,padding .4s,border-color .4s;
+}
+nav.stuck{
+  background:rgba(13,15,30,.92);
+  backdrop-filter:blur(20px);
+  padding:1rem 5vw;
+  border-bottom:1px solid rgba(201,168,76,.12);
+}
+/* logo */
+.n-logo{display:flex;align-items:center;gap:.75rem}
+.n-logo img{width:44px;height:44px;object-fit:contain}
+.n-brand{
+  font-family:'Cormorant Garamond',serif;font-size:1.45rem;
+  letter-spacing:.32em;font-weight:400;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+/* links */
+.n-links{display:flex;gap:2.2rem}
+.n-links a{
+  font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(248,244,237,.6);position:relative;transition:color .3s;
+}
+.n-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold2);transition:width .35s}
+.n-links a:hover{color:var(--gold2)}
+.n-links a:hover::after{width:100%}
+/* CTA */
+.n-cta{
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:.5rem 1.4rem;border:1px solid var(--gold);color:var(--gold2);
+  transition:background .3s,color .3s;white-space:nowrap;
+}
+.n-cta:hover{background:var(--gold);color:var(--navy)}
+/* hamburger */
+.n-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.3rem}
+.n-ham span{display:block;width:24px;height:1px;background:var(--gold);transition:transform .35s,opacity .35s}
+.n-ham.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.n-ham.open span:nth-child(2){opacity:0}
+.n-ham.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+/* mobile menu */
+.n-mobile{
+  display:none;position:fixed;inset:0;top:0;background:rgba(13,15,30,.97);
+  backdrop-filter:blur(24px);z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;gap:2.4rem;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.n-mobile.open{opacity:1;pointer-events:all;display:flex}
+.n-mobile a{
+  font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;
+  letter-spacing:.15em;color:rgba(248,244,237,.8);transition:color .3s;
+}
+.n-mobile a:hover{color:var(--gold2)}
+.n-mobile .n-close{
+  position:absolute;top:1.5rem;right:5vw;font-size:1.5rem;
+  color:var(--gold2);background:none;border:none;cursor:pointer;line-height:1;
+}
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+#hero{position:relative;height:100dvh;min-height:580px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 90% 70% at 20% 30%, rgba(30,22,55,.95) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 80% 70%, rgba(20,18,35,.9) 0%, transparent 55%),
+    linear-gradient(135deg, #0a0c1a 0%, #131629 40%, #0d1020 70%, #0a0c1a 100%);
+  animation:heroBgShift 12s ease-in-out infinite alternate;
+}
+@keyframes heroBgShift{
+  from{background:radial-gradient(ellipse 90% 70% at 20% 30%,rgba(30,22,55,.95) 0%,transparent 60%),radial-gradient(ellipse 80% 60% at 80% 70%,rgba(20,18,35,.9) 0%,transparent 55%),linear-gradient(135deg,#0a0c1a 0%,#131629 40%,#0d1020 70%,#0a0c1a 100%)}
+  to{background:radial-gradient(ellipse 90% 70% at 75% 40%,rgba(25,18,50,.95) 0%,transparent 60%),radial-gradient(ellipse 80% 60% at 25% 65%,rgba(15,14,30,.9) 0%,transparent 55%),linear-gradient(135deg,#0a0c1a 0%,#0d1020 40%,#131629 70%,#0a0c1a 100%)}
+}
+.hero-stars{position:absolute;inset:0;overflow:hidden}
+.hero-star{position:absolute;border-radius:50%;background:var(--gold2);animation:starTwinkle ease-in-out infinite}
+@keyframes starTwinkle{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.7;transform:scale(1.4)}}
+.h-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(13,15,30,.3) 0%,rgba(13,15,30,.05) 45%,rgba(13,15,30,.88) 100%);
+}
+.h-content{position:relative;text-align:center;padding:0 1.5rem;animation:fadeUp .9s 2.4s both}
+.h-logo-img{width:min(160px,35vw);margin:0 auto 1.8rem;filter:drop-shadow(0 0 30px rgba(201,168,76,.35));animation:logoPulse 4s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{filter:drop-shadow(0 0 20px rgba(201,168,76,.3))}50%{filter:drop-shadow(0 0 45px rgba(232,201,107,.6))}}
+.h-eyebrow{font-size:.6rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(201,168,76,.32);display:inline-block;padding:.4rem 1.4rem;margin-bottom:1.5rem}
+.h-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.8rem,10vw,9.5rem);font-weight:300;line-height:.95;
+  background:linear-gradient(160deg,var(--white) 25%,var(--gold3) 55%,var(--gold2) 85%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.h-sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1rem,2.2vw,1.75rem);font-weight:300;
+  color:rgba(248,244,237,.7);margin-top:.5rem;
+}
+.h-line{width:60px;height:1px;background:var(--gold);margin:1.8rem auto}
+.h-desc{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(248,244,237,.48);margin-bottom:2.2rem}
+.h-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-g{
+  font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;
+  padding:.9rem 2.6rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--navy);font-weight:500;
+  transition:transform .3s,box-shadow .3s;display:inline-block;
+}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(201,168,76,.35)}
+.btn-o{
+  font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;
+  padding:.9rem 2rem;border:1px solid rgba(201,168,76,.5);
+  color:var(--gold2);display:inline-block;
+  transition:border-color .3s,color .3s;
+}
+.btn-o:hover{border-color:var(--gold2);color:var(--white)}
+/* scroll indicator */
+.h-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.45rem;
+  font-size:.5rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(248,244,237,.32);
+}
+.h-scroll-bar{width:1px;height:50px;background:linear-gradient(var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.3;transform:scaleY(.5)}}
+/* partículas */
+.ptcl{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(232,201,107,.55),transparent);pointer-events:none;animation:ptclFloat linear infinite;opacity:0}
+@keyframes ptclFloat{0%{transform:translate(0,0) scale(0);opacity:0}20%{opacity:.5}100%{transform:translate(var(--tx),var(--ty)) scale(1.4);opacity:0}}
+
+/* ═══════════════════════════════
+   TICKER
+═══════════════════════════════ */
+.ticker{background:linear-gradient(90deg,var(--gold-dim),var(--gold),var(--gold-dim));padding:.7rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:tickAnim 28s linear infinite}
+.ticker-item{font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--navy);padding:0 2rem;font-weight:500}
+.ticker-sep{color:rgba(13,15,30,.4)}
+@keyframes tickAnim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════
+   SECTION HELPERS
+═══════════════════════════════ */
+.sec{padding:6rem 5vw}
+.sec-dark{background:var(--navy2)}
+.sec-tag{
+  font-size:.56rem;letter-spacing:.38em;text-transform:uppercase;
+  color:var(--gold2);display:flex;align-items:center;gap:.9rem;
+  margin-bottom:1.1rem;justify-content:center;
+}
+.sec-tag::before,.sec-tag::after{content:'';flex:1;max-width:34px;height:1px;background:var(--gold-dim)}
+.sec-tag.left::before,.sec-tag.left::after{display:none}
+.sec-h{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4.5vw,4rem);font-weight:300;line-height:1.1;
+}
+.sec-h span{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.center{text-align:center}
+
+/* ═══════════════════════════════
+   CARDS GRID — MODA + PERFUMES
+═══════════════════════════════ */
+.grid-auto{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.5px;margin-top:3.5rem;
+}
+.card{
+  position:relative;overflow:hidden;background:var(--navy3);
+  border:1px solid rgba(201,168,76,.06);transition:border-color .4s;
+  cursor:none;
+}
+.card:hover{border-color:rgba(201,168,76,.28)}
+/* visuales sin foto */
+.card-visual{
+  aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+/* fondos únicos por tipo */
+.bg-ropa1{background:radial-gradient(ellipse at 55% 30%,#1e1a30 0%,#0d0f1e 75%)}
+.bg-ropa2{background:radial-gradient(ellipse at 40% 25%,#1a1520 0%,#0f0d18 75%)}
+.bg-ropa3{background:radial-gradient(ellipse at 60% 40%,#12181f 0%,#0d0f1e 75%)}
+.bg-perf1{background:radial-gradient(ellipse at 50% 35%,#1e1730 0%,#0d0f1e 75%)}
+.bg-perf2{background:radial-gradient(ellipse at 45% 30%,#1a1420 0%,#0d0f1e 75%)}
+.bg-perf3{background:radial-gradient(ellipse at 55% 40%,#161218 0%,#0d0f1e 75%)}
+
+.card-glow{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:75%;height:35%;
+  background:radial-gradient(ellipse,rgba(201,168,76,.1),transparent 70%);
+  transition:opacity .5s;z-index:0;
+}
+.card:hover .card-glow{opacity:2}
+.card-svg{
+  position:relative;z-index:1;
+  filter:drop-shadow(0 8px 32px rgba(201,168,76,.2));
+  transition:transform .65s cubic-bezier(.25,.46,.45,.94),filter .65s;
+}
+.card:hover .card-svg{transform:translateY(-10px) scale(1.04);filter:drop-shadow(0 18px 55px rgba(201,168,76,.38))}
+
+/* info overlay */
+.card-info{
+  position:absolute;bottom:0;left:0;right:0;padding:1.8rem;
+  background:linear-gradient(transparent,rgba(13,15,30,.97) 55%);z-index:2;
+}
+.card-cat{font-size:.54rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:.35rem}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300}
+.card-desc{
+  font-size:.6rem;color:rgba(248,244,237,.4);font-style:italic;
+  margin-top:.3rem;opacity:0;transform:translateY(8px);
+  transition:opacity .4s,transform .4s;
+}
+.card:hover .card-desc{opacity:1;transform:translateY(0)}
+.card-price{
+  font-size:.72rem;color:var(--gold);margin-top:.45rem;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s .07s,transform .4s .07s;
+}
+.card:hover .card-price{opacity:1;transform:translateY(0)}
+.card-btn{
+  display:inline-block;margin-top:.7rem;font-size:.54rem;
+  letter-spacing:.18em;text-transform:uppercase;padding:.48rem 1.1rem;
+  border:1px solid var(--gold);color:var(--gold2);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s .14s,transform .4s .14s,background .3s,color .3s;
+}
+.card:hover .card-btn{opacity:1;transform:translateY(0)}
+.card-btn:hover{background:var(--gold);color:var(--navy)}
+
+/* card destacada grande */
+.card-big .card-visual{aspect-ratio:2/3}
+@media(min-width:900px){
+  .grid-featured{
+    display:grid;
+    grid-template-columns:1.45fr 1fr 1fr;
+    grid-template-rows:auto auto;
+    gap:1.5px;margin-top:3.5rem;
+  }
+  .card-big{grid-row:span 2}
+  .card-big .card-visual{height:100%;min-height:560px;aspect-ratio:auto}
+}
+@media(max-width:899px){
+  .grid-featured{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;margin-top:2.5rem}
+  .card-big .card-visual{aspect-ratio:3/4}
+}
+@media(max-width:500px){
+  .grid-featured{grid-template-columns:1fr}
+}
+
+/* ═══════════════════════════════
+   DIVISOR FLORAL
+═══════════════════════════════ */
+.floral{text-align:center;padding:3rem 0}
+.floral svg{width:min(560px,88vw)}
+
+/* ═══════════════════════════════
+   ABOUT
+═══════════════════════════════ */
+#about{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.about-visual{
+  position:relative;
+  background:radial-gradient(ellipse at 55% 40%,#1e1a30 0%,#0d0f1e 75%);
+  border:1px solid rgba(201,168,76,.18);
+  display:flex;align-items:center;justify-content:center;
+  min-height:480px;overflow:hidden;
+  transition:border-color .4s;
+}
+.about-visual:hover{border-color:rgba(201,168,76,.38)}
+.about-visual::before{
+  content:'';position:absolute;top:-16px;left:-16px;right:16px;bottom:16px;
+  border:1px solid rgba(201,168,76,.22);pointer-events:none;z-index:0;
+  transition:transform .6s;
+}
+.about-visual:hover::before{transform:translate(6px,6px)}
+.about-visual-glow{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:85%;height:45%;
+  background:radial-gradient(ellipse,rgba(201,168,76,.1),transparent 70%);
+  pointer-events:none;
+}
+.about-visual svg{position:relative;z-index:1;filter:drop-shadow(0 0 40px rgba(201,168,76,.25));animation:aboutLogoFloat 5s ease-in-out infinite}
+.about-body{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.9;
+  color:rgba(248,244,237,.72);margin:1.6rem 0;
+}
+.about-p{font-size:.7rem;line-height:1.95;color:rgba(248,244,237,.48);letter-spacing:.04em}
+.stats{display:flex;gap:2.5rem;margin-top:2.5rem;flex-wrap:wrap}
+.stat-n{
+  font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-l{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(248,244,237,.38);margin-top:.25rem}
+@media(max-width:768px){
+  #about{grid-template-columns:1fr;gap:3rem}
+  .about-vid::before{display:none}
+}
+
+/* ═══════════════════════════════
+   VIDEO BREAK
+═══════════════════════════════ */
+#vbreak{position:relative;height:52vh;min-height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vb-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 50%,rgba(25,20,45,.98) 0%,rgba(13,15,30,1) 65%),
+    linear-gradient(135deg,#0a0c1a,#131629,#0a0c1a);
+}
+.vb-bg::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(201,168,76,.07),transparent 70%);
+}
+.vb-lines{position:absolute;inset:0;overflow:hidden}
+.vb-over{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,30,.7),transparent 40%,rgba(13,15,30,.7))}
+.vb-c{position:relative;text-align:center;padding:0 1.5rem}
+.vb-q{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.4rem,3.2vw,2.8rem);font-weight:300;
+  max-width:680px;line-height:1.5;
+  background:linear-gradient(135deg,var(--white) 35%,var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.vb-label{font-size:.56rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold2);margin-top:1.4rem}
+
+/* ═══════════════════════════════
+   LOOKBOOK HORIZONTAL
+═══════════════════════════════ */
+#lookbook{padding-bottom:0;overflow:hidden}
+.lb-head{padding:0 5vw 2.5rem}
+.lb-track{
+  display:flex;gap:1.5px;width:max-content;
+  animation:lbSlide 32s linear infinite;
+}
+.lb-track:hover{animation-play-state:paused}
+.lb-item{
+  height:65vh;min-height:320px;flex-shrink:0;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.lb-item:nth-child(1),.lb-item:nth-child(7){width:min(260px,45vw);background:radial-gradient(ellipse at 50% 30%,#1e1a30,#0d0f1e)}
+.lb-item:nth-child(2),.lb-item:nth-child(8){width:min(340px,55vw);background:radial-gradient(ellipse at 55% 40%,#1a1520,#0f0d18)}
+.lb-item:nth-child(3),.lb-item:nth-child(9){width:min(220px,40vw);background:radial-gradient(ellipse at 45% 35%,#12181f,#0d0f1e)}
+.lb-item:nth-child(4),.lb-item:nth-child(10){width:min(300px,50vw);background:radial-gradient(ellipse at 60% 30%,#1e1730,#0d0f1e)}
+.lb-item:nth-child(5),.lb-item:nth-child(11){width:min(260px,45vw);background:radial-gradient(ellipse at 40% 40%,#1a1420,#0d0f1e)}
+.lb-item:nth-child(6),.lb-item:nth-child(12){width:min(320px,52vw);background:radial-gradient(ellipse at 50% 35%,#161218,#0d0f1e)}
+.lb-item svg{position:relative;z-index:1;filter:drop-shadow(0 10px 35px rgba(201,168,76,.25))}
+.lb-item-glow{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:80%;height:40%;
+  background:radial-gradient(ellipse,rgba(201,168,76,.1),transparent 70%);
+}
+.lb-item-label{
+  position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;
+  font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s,transform .4s;
+}
+.lb-item:hover .lb-item-label{opacity:1;transform:translateY(0)}
+.lb-item-sub{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:.3rem}
+@keyframes lbSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════
+   NOTAS / CARACTERÍSTICAS
+═══════════════════════════════ */
+.feat-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5px;margin-top:3.5rem;
+}
+@media(max-width:900px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.feat-grid{grid-template-columns:1fr}}
+.feat-card{
+  padding:3rem 2rem;text-align:center;
+  border:1px solid rgba(201,168,76,.06);position:relative;overflow:hidden;
+  transition:border-color .4s;
+}
+.feat-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,.05),transparent);
+  opacity:0;transition:opacity .5s;
+}
+.feat-card:hover{border-color:rgba(201,168,76,.26)}
+.feat-card:hover::before{opacity:1}
+.feat-icon{width:56px;height:56px;margin:0 auto 1.6rem;filter:drop-shadow(0 0 16px rgba(201,168,76,.28))}
+.feat-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin-bottom:.6rem}
+.feat-desc{font-size:.66rem;line-height:1.9;color:rgba(248,244,237,.44);letter-spacing:.04em}
+
+/* ═══════════════════════════════
+   TESTIMONIOS
+═══════════════════════════════ */
+#testi{text-align:center}
+.test-wrap{overflow:hidden;margin-top:3.5rem}
+.test-track{display:flex;transition:transform .7s cubic-bezier(.77,0,.175,1)}
+.test-item{flex:0 0 100%;padding:0 clamp(1rem,8vw,10rem)}
+.test-q{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.15rem,2.2vw,1.85rem);font-weight:300;line-height:1.75;
+  color:rgba(248,244,237,.82);
+}
+.test-author{margin-top:1.8rem;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.test-stars{color:var(--gold2);font-size:1rem;margin-top:.4rem}
+.test-dots{display:flex;justify-content:center;gap:.75rem;margin-top:2.2rem}
+.test-dot{width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,.25);cursor:pointer;transition:background .3s,transform .3s}
+.test-dot.on{background:var(--gold2);transform:scale(1.4)}
+
+/* ═══════════════════════════════
+   NEWSLETTER
+═══════════════════════════════ */
+#nl{background:var(--navy3);text-align:center;padding:6rem 5vw;position:relative;overflow:hidden}
+#nl::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(201,168,76,.05),transparent);pointer-events:none}
+.nl-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4vw,3.2rem);font-weight:300;margin-bottom:.9rem}
+.nl-sub{font-size:.68rem;letter-spacing:.12em;color:rgba(248,244,237,.42);margin-bottom:2.2rem}
+.nl-form{display:flex;max-width:460px;margin:0 auto}
+.nl-form input{
+  flex:1;background:rgba(255,255,255,.04);
+  border:1px solid rgba(201,168,76,.28);border-right:none;
+  color:var(--white);padding:.9rem 1.2rem;
+  font-family:'Montserrat',sans-serif;font-size:.68rem;
+  outline:none;letter-spacing:.06em;transition:border-color .3s;
+}
+.nl-form input:focus{border-color:var(--gold)}
+.nl-form input::placeholder{color:rgba(248,244,237,.25)}
+.nl-form button{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;color:var(--navy);
+  font-family:'Montserrat',sans-serif;font-size:.58rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  padding:.9rem 1.6rem;cursor:pointer;font-weight:500;
+  transition:filter .3s;white-space:nowrap;
+}
+.nl-form button:hover{filter:brightness(1.12)}
+@media(max-width:480px){
+  .nl-form{flex-direction:column}
+  .nl-form input{border-right:1px solid rgba(201,168,76,.28);border-bottom:none}
+}
+#nl-msg{margin-top:1.1rem;font-size:.66rem;letter-spacing:.12em;color:var(--gold2);opacity:0;transition:opacity .5s;min-height:1.2rem}
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.1);padding:5rem 5vw 2.5rem}
+.f-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4vw;margin-bottom:4rem}
+.f-logo-row{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.f-logo-row img{width:36px;height:36px;object-fit:contain}
+.f-logo-row span{font-family:'Cormorant Garamond',serif;font-size:1.2rem;letter-spacing:.3em;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.f-about{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.9rem;line-height:1.85;color:rgba(248,244,237,.42);max-width:260px}
+.f-col-t{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.4rem}
+.f-col ul{display:flex;flex-direction:column;gap:.72rem}
+.f-col a{font-size:.68rem;color:rgba(248,244,237,.38);transition:color .3s,padding-left .3s}
+.f-col a:hover{color:var(--gold2);padding-left:5px}
+.f-bottom{border-top:1px solid rgba(201,168,76,.07);padding-top:1.8rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.f-copy{font-size:.58rem;letter-spacing:.1em;color:rgba(248,244,237,.26)}
+.f-socs{display:flex;gap:1rem}
+.f-s{width:32px;height:32px;border:1px solid rgba(201,168,76,.22);display:flex;align-items:center;justify-content:center;font-size:.66rem;color:rgba(248,244,237,.35);transition:border-color .3s,color .3s,transform .3s}
+.f-s:hover{border-color:var(--gold2);color:var(--gold2);transform:translateY(-3px)}
+@media(max-width:900px){.f-top{grid-template-columns:1fr 1fr;gap:2.5rem}}
+@media(max-width:480px){.f-top{grid-template-columns:1fr}.f-bottom{flex-direction:column;align-items:flex-start}}
+
+/* ═══════════════════════════════
+   ANIMACIONES / REVEAL
+═══════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+.rv{opacity:0;transform:translateY(38px);transition:opacity .85s,transform .85s}
+.rv-l{opacity:0;transform:translateX(-44px);transition:opacity .85s,transform .85s}
+.rv-r{opacity:0;transform:translateX(44px);transition:opacity .85s,transform .85s}
+.rv.in,.rv-l.in,.rv-r.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+</style>
+</head>
+<body>
+
+<!-- ───── CURSOR ───── -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- ───── LOADER ───── -->
+<div id="loader">
+  <img class="ld-logo" src="logo.png" alt="SUNMOD"/>
+  <div class="ld-txt">Moda &amp; Perfumes</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- ───── NAVBAR ───── -->
+<nav id="nav">
+  <a href="#" class="n-logo">
+    <img src="logo.png" alt="SUNMOD Logo"/>
+    <span class="n-brand">SUNMOD</span>
+  </a>
+  <ul class="n-links" id="nLinks">
+    <li><a href="#coleccion">Colección</a></li>
+    <li><a href="#perfumes">Perfumes</a></li>
+    <li><a href="#lookbook">Lookbook</a></li>
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#testi">Reseñas</a></li>
+  </ul>
+  <a href="#coleccion" class="n-cta" id="nCta">Explorar</a>
+  <div class="n-ham" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<nav class="n-mobile" id="mobileMenu">
+  <button class="n-close" onclick="toggleMenu()">✕</button>
+  <a href="#coleccion" onclick="toggleMenu()">Colección</a>
+  <a href="#perfumes"  onclick="toggleMenu()">Perfumes</a>
+  <a href="#lookbook"  onclick="toggleMenu()">Lookbook</a>
+  <a href="#about"     onclick="toggleMenu()">Nosotros</a>
+  <a href="#testi"     onclick="toggleMenu()">Reseñas</a>
+  <a href="#nl"        onclick="toggleMenu()">Contacto</a>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stars" id="heroStars"></div>
+  <div class="h-overlay"></div>
+  <div class="h-content">
+    <img class="h-logo-img" src="logo.png" alt="SUNMOD"/>
+    <div class="h-eyebrow">Colección 2026 · Guatemala</div>
+    <h1 class="h-title">SUNMOD</h1>
+    <p class="h-sub">Moda que perfuma el alma</p>
+    <div class="h-line"></div>
+    <p class="h-desc">Alta moda · Perfumes de autor · Distinción atemporal</p>
+    <div class="h-btns">
+      <a href="#coleccion" class="btn-g">Ver Colección</a>
+      <a href="#perfumes"  class="btn-o">Perfumes</a>
+    </div>
+  </div>
+  <div class="h-scroll"><div class="h-scroll-bar"></div><span>Descubrir</span></div>
+</section>
+
+<!-- ───── TICKER ───── -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Alta Moda</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Perfumes de Autor</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Hecho en Guatemala</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Precios en Quetzales</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Diseño Exclusivo</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Botánica Líquida</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Lujo Atemporal</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Colección 2026</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Alta Moda</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Perfumes de Autor</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Hecho en Guatemala</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Precios en Quetzales</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Diseño Exclusivo</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Botánica Líquida</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Lujo Atemporal</span><span class="ticker-sep"> ✦ </span>
+    <span class="ticker-item">Colección 2026</span><span class="ticker-sep"> ✦ </span>
+  </div>
+</div>
+
+<!-- ═══════ MODA ═══════ -->
+<section id="coleccion" class="sec">
+  <div class="rv center">
+    <div class="sec-tag">Colección de Moda</div>
+    <h2 class="sec-h">Piezas <span>Destacadas</span></h2>
+  </div>
+  <div class="grid-featured">
+
+    <!-- Grande -->
+    <div class="card card-big rv">
+      <div class="card-visual bg-ropa1">
+        <div class="card-glow"></div>
+        <svg class="card-svg" width="200" height="360" viewBox="0 0 200 360" fill="none">
+          <defs>
+            <linearGradient id="r1" x1="0" y1="0" x2="200" y2="360" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e8c96b" stop-opacity=".85"/>
+              <stop offset="50%" stop-color="#c9a84c" stop-opacity=".7"/>
+              <stop offset="100%" stop-color="#7a6230" stop-opacity=".5"/>
+            </linearGradient>
+            <linearGradient id="r1s" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(255,255,255,.13)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,.15)"/>
+            </linearGradient>
+          </defs>
+          <!-- Vestido largo -->
+          <path d="M60 20 Q100 10 140 20 L155 80 Q100 70 45 80 Z" fill="url(#r1)" opacity=".9"/><!-- cuerpo superior -->
+          <path d="M45 80 Q40 140 30 340 L170 340 Q160 140 155 80 Q100 70 45 80Z" fill="url(#r1)" opacity=".85"/>
+          <path d="M45 80 Q40 140 30 340 L170 340 Q160 140 155 80 Q100 70 45 80Z" fill="url(#r1s)"/>
+          <!-- escote -->
+          <path d="M80 20 Q100 35 120 20" stroke="rgba(255,255,255,.2)" stroke-width="1" fill="none"/>
+          <!-- drapeado -->
+          <path d="M70 100 Q100 95 130 100 M65 140 Q100 132 135 140 M60 185 Q100 175 140 185" stroke="rgba(255,255,255,.08)" stroke-width=".8" fill="none"/>
+          <!-- cinturón -->
+          <rect x="55" y="130" width="90" height="8" rx="4" fill="url(#r1)" opacity=".6" stroke="rgba(232,201,107,.4)" stroke-width=".5"/>
+          <!-- etiqueta logo -->
+          <text x="100" y="240" text-anchor="middle" dominant-baseline="middle" fill="rgba(232,201,107,.25)" font-family="Cormorant Garamond,serif" font-size="11" letter-spacing="4">SUNMOD</text>
+          <!-- brillo lateral -->
+          <path d="M55 85 Q50 200 40 330" stroke="rgba(255,255,255,.07)" stroke-width="12" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-cat">Signature · Couture</div>
+        <div class="card-name">Vestido Aurora</div>
+        <div class="card-desc">Seda natural · Corte a medida · Bordado artesanal</div>
+        <div class="card-price">Q 3,850</div>
+        <a href="#" class="card-btn">Añadir al carrito</a>
+      </div>
+    </div>
+
+    <!-- Blazer -->
+    <div class="card rv d1">
+      <div class="card-visual bg-ropa2">
+        <div class="card-glow"></div>
+        <svg class="card-svg" width="160" height="240" viewBox="0 0 160 240" fill="none">
+          <defs><linearGradient id="r2" x1="0" y1="0" x2="160" y2="240" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8b7ad4" stop-opacity=".8"/>
+            <stop offset="60%" stop-color="#c9a84c" stop-opacity=".6"/>
+            <stop offset="100%" stop-color="#3a3060" stop-opacity=".7"/>
+          </linearGradient></defs>
+          <!-- Blazer -->
+          <path d="M30 30 L50 15 L80 35 L110 15 L130 30 L145 220 L15 220 Z" fill="url(#r2)" opacity=".85"/>
+          <path d="M50 15 L80 35 L80 220" stroke="rgba(255,255,255,.1)" stroke-width=".8" fill="none"/>
+          <path d="M110 15 L80 35" stroke="rgba(255,255,255,.1)" stroke-width=".8" fill="none"/>
+          <!-- solapa -->
+          <path d="M50 15 L35 55 L80 80 L125 55 L110 15" fill="url(#r2)" opacity=".6"/>
+          <!-- botones -->
+          <circle cx="80" cy="100" r="4" fill="url(#r2)" opacity=".8" stroke="rgba(232,201,107,.5)" stroke-width=".6"/>
+          <circle cx="80" cy="130" r="4" fill="url(#r2)" opacity=".8" stroke="rgba(232,201,107,.5)" stroke-width=".6"/>
+          <circle cx="80" cy="160" r="4" fill="url(#r2)" opacity=".8" stroke="rgba(232,201,107,.5)" stroke-width=".6"/>
+          <!-- hombros -->
+          <path d="M15 50 Q10 45 15 35 Q22 42 15 50Z" fill="url(#r2)" opacity=".7"/>
+          <path d="M145 50 Q150 45 145 35 Q138 42 145 50Z" fill="url(#r2)" opacity=".7"/>
+          <text x="80" y="200" text-anchor="middle" fill="rgba(232,201,107,.2)" font-family="Cormorant Garamond,serif" font-size="9" letter-spacing="3">SUNMOD</text>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-cat">Prêt-à-porter</div>
+        <div class="card-name">Blazer Soleil</div>
+        <div class="card-desc">Mezcla lana · Forro de seda</div>
+        <div class="card-price">Q 1,450</div>
+        <a href="#" class="card-btn">Añadir al carrito</a>
+      </div>
+    </div>
+
+    <!-- Conjunto -->
+    <div class="card rv d2">
+      <div class="card-visual bg-ropa3">
+        <div class="card-glow"></div>
+        <svg class="card-svg" width="160" height="240" viewBox="0 0 160 240" fill="none">
+          <defs><linearGradient id="r3" x1="0" y1="0" x2="160" y2="240" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#c9a84c" stop-opacity=".8"/>
+            <stop offset="100%" stop-color="#7a6230" stop-opacity=".55"/>
+          </linearGradient></defs>
+          <!-- Top -->
+          <path d="M35 20 Q80 10 125 20 L130 95 Q80 88 30 95 Z" fill="url(#r3)" opacity=".9"/>
+          <!-- Pantalón -->
+          <path d="M30 95 L25 235 L75 235 L80 155 L85 235 L135 235 L130 95 Q80 88 30 95Z" fill="url(#r3)" opacity=".85"/>
+          <!-- detalles top -->
+          <path d="M50 20 Q80 32 110 20" stroke="rgba(255,255,255,.18)" stroke-width=".8" fill="none"/>
+          <line x1="80" y1="10" x2="80" y2="28" stroke="rgba(255,255,255,.15)" stroke-width=".6"/>
+          <!-- pliegue pantalón -->
+          <line x1="80" y1="95" x2="80" y2="235" stroke="rgba(255,255,255,.08)" stroke-width=".7"/>
+          <!-- brillo -->
+          <path d="M38 100 Q32 170 28 220" stroke="rgba(255,255,255,.07)" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <text x="80" y="215" text-anchor="middle" fill="rgba(232,201,107,.18)" font-family="Cormorant Garamond,serif" font-size="8" letter-spacing="3">SUNMOD</text>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-cat">Conjunto</div>
+        <div class="card-name">Set Dorado</div>
+        <div class="card-desc">Algodón premium · Talle alto</div>
+        <div class="card-price">Q 980</div>
+        <a href="#" class="card-btn">Añadir al carrito</a>
+      </div>
+    </div>
+
+    <!-- Vestido noche -->
+    <div class="card rv d1">
+      <div class="card-visual bg-ropa1" style="background:radial-gradient(ellipse at 50% 30%,#1a1028,#0d0f1e)">
+        <div class="card-glow"></div>
+        <svg class="card-svg" width="160" height="240" viewBox="0 0 160 240" fill="none">
+          <defs><linearGradient id="r4" x1="0" y1="0" x2="160" y2="240" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#d4a8c9" stop-opacity=".8"/>
+            <stop offset="50%" stop-color="#c9a84c" stop-opacity=".5"/>
+            <stop offset="100%" stop-color="#604060" stop-opacity=".7"/>
+          </linearGradient></defs>
+          <!-- Vestido corto -->
+          <path d="M40 18 Q80 8 120 18 L125 85 Q80 78 35 85 Z" fill="url(#r4)" opacity=".9"/>
+          <path d="M35 85 Q28 170 22 235 L138 235 Q132 170 125 85 Q80 78 35 85Z" fill="url(#r4)" opacity=".85"/>
+          <!-- escote ovalado -->
+          <ellipse cx="80" cy="22" rx="22" ry="10" fill="rgba(13,15,30,.4)"/>
+          <!-- plisado -->
+          <path d="M50 95 Q65 90 80 95 M80 95 Q95 90 110 95 M48 120 Q64 114 80 120 M80 120 Q96 114 112 120" stroke="rgba(255,255,255,.07)" stroke-width=".6" fill="none"/>
+          <path d="M40 25 L32 55 L80 68 L128 55 L120 25" fill="url(#r4)" opacity=".55"/>
+          <!-- brillo -->
+          <path d="M42 90 Q36 160 28 220" stroke="rgba(255,255,255,.07)" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <text x="80" y="215" text-anchor="middle" fill="rgba(232,201,107,.18)" font-family="Cormorant Garamond,serif" font-size="8" letter-spacing="3">SUNMOD</text>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-cat">Noche</div>
+        <div class="card-name">Vestido Nocturno</div>
+        <div class="card-desc">Georgette · Corte mini · Pedrería</div>
+        <div class="card-price">Q 2,100</div>
+        <a href="#" class="card-btn">Añadir al carrito</a>
+      </div>
+    </div>
+
+    <!-- Kimono/Capa -->
+    <div class="card rv d2">
+      <div class="card-visual bg-ropa3" style="background:radial-gradient(ellipse at 45% 35%,#1a1820,#0d0f1e)">
+        <div class="card-glow"></div>
+        <svg class="card-svg" width="160" height="240" viewBox="0 0 160 240" fill="none">
+          <defs><linearGradient id="r5" x1="0" y1="0" x2="160" y2="240" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e8c96b" stop-opacity=".7"/>
+            <stop offset="60%" stop-color="#8b5e3c" stop-opacity=".65"/>
+            <stop offset="100%" stop-color="#3c2010" stop-opacity=".8"/>
+          </linearGradient></defs>
+          <!-- Capa / Kimono -->
+          <path d="M10 25 L50 20 L80 45 L110 20 L150 25 L140 240 L20 240 Z" fill="url(#r5)" opacity=".8"/>
+          <path d="M50 20 L80 45 L80 240" stroke="rgba(255,255,255,.1)" stroke-width="1" fill="none"/>
+          <!-- mangas amplias -->
+          <path d="M10 25 L0 100 L45 85 L50 20" fill="url(#r5)" opacity=".7"/>
+          <path d="M150 25 L160 100 L115 85 L110 20" fill="url(#r5)" opacity=".7"/>
+          <!-- bordado central -->
+          <path d="M70 120 Q80 105 90 120 Q80 135 70 120Z" fill="rgba(232,201,107,.2)" stroke="rgba(232,201,107,.35)" stroke-width=".5"/>
+          <path d="M75 140 Q80 130 85 140 Q80 150 75 140Z" fill="rgba(232,201,107,.15)"/>
+          <!-- brillo -->
+          <path d="M22 50 Q18 150 16 225" stroke="rgba(255,255,255,.06)" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <text x="80" y="220" text-anchor="middle" fill="rgba(232,201,107,.18)" font-family="Cormorant Garamond,serif" font-size="8" letter-spacing="3">SUNMOD</text>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-cat">Kimono · Exclusivo</div>
+        <div class="card-name">Capa Jardín</div>
+        <div class="card-desc">Seda brocada · Bordado a mano</div>
+        <div class="card-price">Q 2,650</div>
+        <a href="#" class="card-btn">Añadir al carrito</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIVISOR FLORAL -->
+<div class="floral rv">
+  <svg viewBox="0 0 560 110" fill="none">
+    <defs>
+      <linearGradient id="gfl" x1="0" y1="0" x2="560" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%"   stop-color="#c9a84c" stop-opacity="0"/>
+        <stop offset="22%"  stop-color="#c9a84c"/>
+        <stop offset="50%"  stop-color="#e8c96b"/>
+        <stop offset="78%"  stop-color="#c9a84c"/>
+        <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <line x1="0" y1="55" x2="560" y2="55" stroke="url(#gfl)" stroke-width=".8"/>
+    <path d="M280 28 L300 55 L280 82 L260 55 Z" stroke="#c9a84c" stroke-width="1" fill="none"/>
+    <text x="280" y="59" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="20">S</text>
+    <circle cx="210" cy="55" r="4.5" stroke="#c9a84c" stroke-width=".8" fill="none"/>
+    <circle cx="152" cy="55" r="3"   stroke="#c9a84c" stroke-width=".7" fill="none" opacity=".6"/>
+    <circle cx="104" cy="55" r="2"   stroke="#c9a84c" stroke-width=".6" fill="none" opacity=".4"/>
+    <circle cx="350" cy="55" r="4.5" stroke="#c9a84c" stroke-width=".8" fill="none"/>
+    <circle cx="408" cy="55" r="3"   stroke="#c9a84c" stroke-width=".7" fill="none" opacity=".6"/>
+    <circle cx="456" cy="55" r="2"   stroke="#c9a84c" stroke-width=".6" fill="none" opacity=".4"/>
+    <path d="M226 55 Q236 45 246 55 Q236 65 226 55Z" stroke="#c9a84c" stroke-width=".6" fill="rgba(201,168,76,.1)"/>
+    <path d="M334 55 Q324 45 314 55 Q324 65 334 55Z" stroke="#c9a84c" stroke-width=".6" fill="rgba(201,168,76,.1)"/>
+  </svg>
+</div>
+
+<!-- ═══════ PERFUMES ═══════ -->
+<section id="perfumes" class="sec sec-dark">
+  <div class="rv center">
+    <div class="sec-tag">Perfumería de Autor</div>
+    <h2 class="sec-h">Fragancias <span>Exclusivas</span></h2>
+  </div>
+  <div class="grid-featured">
+
+    <!-- Grande -->
+    <div class="card card-big rv">
+      <div class="card-visual bg-perf1">
+        <div class="card-glow"></div>
+        <svg class="card-svg" width="160" height="320" viewBox="0 0 160 320" fill="none">
+          <defs>
+            <linearGradient id="p1" x1="0" y1="0" x2="160" y2="320" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c9a84c" stop-opacity=".95"/>
+              <stop offset="40%" stop-color="#e8c96b" stop-opacity=".75"/>
+              <stop offset="100%" stop-color="#7a6230" stop-opacity=".55"/>
+            </linearGradient>
+            <linearGradient id="p1s" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(255,255,255,.16)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,.18)"/>
+            </linearGradient>
+          </defs>
+          <rect x="62" y="8"  width="36" height="16" rx="3" fill="url(#p1)" opacity=".95"/>
+          <rect x="70" y="4"  width="20" height="9"  rx="2" fill="url(#p1)" opacity=".85"/>
+          <rect x="64" y="24" width="32" height="26" rx="2" fill="url(#p1)" opacity=".88"/>
+          <rect x="22" y="50" width="116" height="250" rx="8" fill="url(#p1)" opacity=".9"/>
+          <rect x="22" y="50" width="116" height="250" rx="8" fill="url(#p1s)"/>
+          <rect x="34" y="120" width="92" height="108" rx="3" fill="rgba(13,15,30,.62)" stroke="rgba(201,168,76,.52)" stroke-width=".8"/>
+          <text x="80" y="168" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="34" font-weight="300">S</text>
+          <text x="80" y="200" text-anchor="middle" dominant-baseline="middle" fill="rgba(201,168,76,.75)" font-family="Montserrat,sans-serif" font-size="6" letter-spacing="4">SUNMOD</text>
+          <rect x="28" y="57" width="16" height="192" rx="8" fill="rgba(255,255,255,.07)"/>
+          <rect x="18" y="290" width="124" height="10" rx="3" fill="url(#p1)" opacity=".55"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-cat">Floral Oriental · 100 ml</div>
+        <div class="card-name">Aurora Dorada</div>
+        <div class="card-desc">Rosa búlgara · Oud · Vainilla · Pachulí</div>
+        <div class="card-price">Q 1,850</div>
+        <a href="#" class="card-btn">Añadir al carrito</a>
+      </div>
+    </div>
+
+    <!-- Noche Botánica -->
+    <div class="card rv d1">
+      <div class="card-visual bg-perf2">
+        <div class="card-glow"></div>
+        <svg class="card-svg" width="130" height="230" viewBox="0 0 130 230" fill="none">
+          <defs><linearGradient id="p2" x1="0" y1="0" x2="130" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8b7ad4" stop-opacity=".85"/>
+            <stop offset="55%" stop-color="#c9a84c" stop-opacity=".62"/>
+            <stop offset="100%" stop-color="#3a3070" stop-opacity=".72"/>
+          </linearGradient></defs>
+          <rect x="50" y="8"  width="30" height="13" rx="2" fill="url(#p2)"/>
+          <rect x="54" y="4"  width="22" height="8"  rx="2" fill="url(#p2)" opacity=".85"/>
+          <rect x="52" y="21" width="26" height="20" rx="2" fill="url(#p2)" opacity=".88"/>
+          <rect x="18" y="41" width="94" height="174" rx="6" fill="url(#p2)" opacity=".9"/>
+          <rect x="27" y="88" width="76" height="84" rx="2" fill="rgba(13,15,30,.58)" stroke="rgba(201,168,76,.47)" stroke-width=".7"/>
+          <text x="65" y="127" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="26" font-weight="300">S</text>
+          <text x="65" y="154" text-anchor="middle" dominant-baseline="middle" fill="rgba(201,168,76,.7)" font-family="Montserrat,sans-serif" font-size="5" letter-spacing="3">SUNMOD</text>
+          <rect x="24" y="47" width="12" height="136" rx="6" fill="rgba(255,255,255,.07)"/>
+          <rect x="14" y="206" width="102" height="9" rx="2" fill="url(#p2)" opacity=".52"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-cat">Amaderado · 75 ml</div>
+        <div class="card-name">Noche Botánica</div>
+        <div class="card-desc">Cedro · Pimienta · Musgo · Bergamota</div>
+        <div class="card-price">Q 1,290</div>
+        <a href="#" class="card-btn">Añadir al carrito</a>
+      </div>
+    </div>
+
+    <!-- Jardín Solar -->
+    <div class="card rv d2">
+      <div class="card-visual bg-perf3">
+        <div class="card-glow"></div>
+        <svg class="card-svg" width="130" height="230" viewBox="0 0 130 230" fill="none">
+          <defs><linearGradient id="p3" x1="0" y1="0" x2="130" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e8c96b" stop-opacity=".9"/>
+            <stop offset="60%" stop-color="#c9a84c" stop-opacity=".68"/>
+            <stop offset="100%" stop-color="#7a6230" stop-opacity=".52"/>
+          </linearGradient></defs>
+          <rect x="46" y="8"  width="38" height="14" rx="2" fill="url(#p3)"/>
+          <rect x="50" y="4"  width="30" height="9"  rx="1" fill="url(#p3)" opacity=".9"/>
+          <rect x="48" y="22" width="34" height="22" rx="1" fill="url(#p3)" opacity=".88"/>
+          <rect x="12" y="44" width="106" height="174" rx="4" fill="url(#p3)" opacity=".9"/>
+          <rect x="22" y="92" width="86" height="86" rx="2" fill="rgba(13,15,30,.62)" stroke="rgba(201,168,76,.5)" stroke-width=".7"/>
+          <text x="65" y="132" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="27" font-weight="300">S</text>
+          <text x="65" y="160" text-anchor="middle" dominant-baseline="middle" fill="rgba(201,168,76,.72)" font-family="Montserrat,sans-serif" font-size="5" letter-spacing="3">SUNMOD</text>
+          <rect x="17" y="50" width="14" height="140" rx="7" fill="rgba(255,255,255,.08)"/>
+          <rect x="8"  y="210" width="114" height="8" rx="2" fill="url(#p3)" opacity=".52"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-cat">Cítrico · 50 ml</div>
+        <div class="card-name">Jardín Solar</div>
+        <div class="card-desc">Limón · Jazmín · Sal marina · Almizcle</div>
+        <div class="card-price">Q 980</div>
+        <a href="#" class="card-btn">Añadir al carrito</a>
+      </div>
+    </div>
+
+    <!-- Iris Eterno -->
+    <div class="card rv d1">
+      <div class="card-visual bg-perf1" style="background:radial-gradient(ellipse at 50% 30%,#201428,#0d0f1e)">
+        <div class="card-glow"></div>
+        <svg class="card-svg" width="130" height="230" viewBox="0 0 130 230" fill="none">
+          <defs><linearGradient id="p4" x1="0" y1="0" x2="130" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#d4a8c9" stop-opacity=".85"/>
+            <stop offset="50%" stop-color="#c9a84c" stop-opacity=".52"/>
+            <stop offset="100%" stop-color="#704870" stop-opacity=".75"/>
+          </linearGradient></defs>
+          <rect x="52" y="8"  width="26" height="13" rx="2" fill="url(#p4)"/>
+          <rect x="56" y="4"  width="18" height="8"  rx="2" fill="url(#p4)" opacity=".88"/>
+          <rect x="52" y="21" width="26" height="20" rx="2" fill="url(#p4)" opacity=".88"/>
+          <ellipse cx="65" cy="135" rx="50" ry="84" fill="url(#p4)" opacity=".88"/>
+          <rect x="28" y="96" width="74" height="78" rx="2" fill="rgba(13,15,30,.58)" stroke="rgba(201,168,76,.47)" stroke-width=".7"/>
+          <text x="65" y="132" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="26" font-weight="300">S</text>
+          <text x="65" y="157" text-anchor="middle" dominant-baseline="middle" fill="rgba(201,168,76,.7)" font-family="Montserrat,sans-serif" font-size="5" letter-spacing="3">SUNMOD</text>
+          <ellipse cx="38" cy="135" rx="7" ry="62" fill="rgba(255,255,255,.07)"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-cat">Floral · 75 ml</div>
+        <div class="card-name">Iris Eterno</div>
+        <div class="card-desc">Iris · Violeta · Almendra · Cachemira</div>
+        <div class="card-price">Q 1,450</div>
+        <a href="#" class="card-btn">Añadir al carrito</a>
+      </div>
+    </div>
+
+    <!-- Ámbar Negro -->
+    <div class="card rv d2">
+      <div class="card-visual bg-perf2" style="background:radial-gradient(ellipse at 55% 35%,#1a1010,#0d0f1e)">
+        <div class="card-glow"></div>
+        <svg class="card-svg" width="130" height="230" viewBox="0 0 130 230" fill="none">
+          <defs><linearGradient id="p5" x1="0" y1="0" x2="130" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#c9a84c" stop-opacity=".72"/>
+            <stop offset="45%" stop-color="#8b5e3c" stop-opacity=".72"/>
+            <stop offset="100%" stop-color="#3c2010" stop-opacity=".85"/>
+          </linearGradient></defs>
+          <rect x="54" y="8"  width="22" height="13" rx="2" fill="url(#p5)"/>
+          <rect x="57" y="4"  width="16" height="8"  rx="2" fill="url(#p5)" opacity=".9"/>
+          <rect x="52" y="21" width="26" height="24" rx="1" fill="url(#p5)" opacity=".88"/>
+          <rect x="26" y="45" width="78" height="174" rx="5" fill="url(#p5)" opacity=".9"/>
+          <rect x="35" y="96" width="60" height="78" rx="2" fill="rgba(13,15,30,.6)" stroke="rgba(201,168,76,.47)" stroke-width=".7"/>
+          <text x="65" y="132" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="26" font-weight="300">S</text>
+          <text x="65" y="157" text-anchor="middle" dominant-baseline="middle" fill="rgba(201,168,76,.7)" font-family="Montserrat,sans-serif" font-size="5" letter-spacing="3">SUNMOD</text>
+          <rect x="31" y="51" width="10" height="142" rx="5" fill="rgba(255,255,255,.07)"/>
+          <rect x="22" y="211" width="86" height="8" rx="2" fill="url(#p5)" opacity=".52"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-cat">Gourmand · 100 ml</div>
+        <div class="card-name">Ámbar Negro</div>
+        <div class="card-desc">Oud · Cuero · Cacao · Incienso</div>
+        <div class="card-price">Q 2,100</div>
+        <a href="#" class="card-btn">Añadir al carrito</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about" class="sec">
+  <div class="about-visual rv-l">
+    <div class="about-visual-glow"></div>
+    <svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="abg" x1="0" y1="0" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#c9a84c"/>
+          <stop offset="50%" stop-color="#e8c96b"/>
+          <stop offset="100%" stop-color="#c9a84c"/>
+        </linearGradient>
+      </defs>
+      <!-- Outer diamond -->
+      <path d="M130 14 L246 130 L130 246 L14 130 Z" stroke="url(#abg)" stroke-width="1.2" fill="none"/>
+      <!-- Inner diamond -->
+      <path d="M130 48 L212 130 L130 212 L48 130 Z" stroke="url(#abg)" stroke-width=".7" fill="none" opacity=".5"/>
+      <!-- Big S -->
+      <text x="130" y="145" text-anchor="middle" dominant-baseline="middle"
+            fill="url(#abg)" font-family="Cormorant Garamond,serif" font-size="110" font-weight="300">S</text>
+      <!-- Floral top-right -->
+      <path d="M196 64 Q210 52 218 60 Q208 70 196 64Z" fill="url(#abg)" opacity=".75"/>
+      <path d="M206 55 Q222 48 226 58 Q212 62 206 55Z" fill="url(#abg)" opacity=".55"/>
+      <path d="M185 55 Q190 42 200 46 Q194 58 185 55Z" fill="url(#abg)" opacity=".55"/>
+      <path d="M218 66 Q230 60 232 70 Q220 72 218 66Z" fill="url(#abg)" opacity=".4"/>
+      <!-- Stem top-right -->
+      <path d="M155 70 Q175 62 196 64" stroke="url(#abg)" stroke-width="1" fill="none" opacity=".6"/>
+      <path d="M163 66 Q170 58 178 62" stroke="url(#abg)" stroke-width=".7" fill="none" opacity=".5"/>
+      <path d="M175 63 Q180 55 188 58" stroke="url(#abg)" stroke-width=".7" fill="none" opacity=".5"/>
+      <!-- Floral bottom-left -->
+      <path d="M64 196 Q52 210 60 218 Q70 208 64 196Z" fill="url(#abg)" opacity=".75"/>
+      <path d="M55 206 Q48 222 58 226 Q62 212 55 206Z" fill="url(#abg)" opacity=".55"/>
+      <path d="M55 185 Q42 190 46 200 Q58 194 55 185Z" fill="url(#abg)" opacity=".55"/>
+      <path d="M66 218 Q60 230 70 232 Q72 220 66 218Z" fill="url(#abg)" opacity=".4"/>
+      <!-- Stem bottom-left -->
+      <path d="M105 190 Q88 198 64 196" stroke="url(#abg)" stroke-width="1" fill="none" opacity=".6"/>
+      <path d="M97 194 Q90 202 82 198" stroke="url(#abg)" stroke-width=".7" fill="none" opacity=".5"/>
+      <path d="M85 197 Q80 205 72 202" stroke="url(#abg)" stroke-width=".7" fill="none" opacity=".5"/>
+      <!-- SUNMOD text -->
+      <text x="130" y="228" text-anchor="middle" dominant-baseline="middle"
+            fill="url(#abg)" font-family="Montserrat,sans-serif" font-size="11" letter-spacing="8" font-weight="300">SUNMOD</text>
+    </svg>
+  </div>
+  <div class="rv-r">
+    <div class="sec-tag left">Nuestra Esencia</div>
+    <h2 class="sec-h">Arte &amp;<br/><span>Distinción</span></h2>
+    <p class="about-body">"SUNMOD nació de la convicción de que vestir bien y oler bien son los actos más íntimos de amor propio que existen."</p>
+    <p class="about-p">Desde Guatemala hacia el mundo. Cada prenda y cada fragancia SUNMOD es creada con materiales de origen certificado, procesos sostenibles y la maestría de artesanos que aman su oficio. Lujo que respeta la tierra y honra a quien lo lleva.</p>
+    <div class="stats">
+      <div><div class="stat-n" data-t="8">0</div><div class="stat-l">Años de historia</div></div>
+      <div><div class="stat-n" data-t="24">0</div><div class="stat-l">Fragancias únicas</div></div>
+      <div><div class="stat-n" data-t="34">0</div><div class="stat-l">Países presentes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ QUOTE BREAK ═══════ -->
+<div id="vbreak">
+  <div class="vb-bg"></div>
+  <div class="vb-lines" id="vbLines"></div>
+  <div class="vb-over"></div>
+  <div class="vb-c rv">
+    <p class="vb-q">"El estilo no es lo que usas — es cómo hueles el mundo mientras lo vistes."</p>
+    <div class="vb-label">— SUNMOD · Moda &amp; Perfumes · Guatemala</div>
+  </div>
+</div>
+
+<!-- ═══════ LOOKBOOK ═══════ -->
+<section id="lookbook" class="sec" style="padding-bottom:0">
+  <div class="lb-head rv">
+    <div class="sec-tag">Editorial 2026</div>
+    <h2 class="sec-h center">Lookbook <span>Primavera</span></h2>
+  </div>
+  <div style="overflow:hidden;margin-top:3rem">
+    <div class="lb-track">
+      <!-- 6 items + duplicados para loop -->
+      <div class="lb-item">
+        <div class="lb-item-glow"></div>
+        <svg width="90" height="200" viewBox="0 0 90 200" fill="none">
+          <defs><linearGradient id="lb1" x1="0" y1="0" x2="90" y2="200" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#e8c96b" stop-opacity=".8"/><stop offset="100%" stop-color="#7a6230" stop-opacity=".5"/></linearGradient></defs>
+          <path d="M15 10 Q45 2 75 10 L78 50 Q45 44 12 50 Z" fill="url(#lb1)" opacity=".88"/>
+          <path d="M12 50 Q8 130 5 195 L85 195 Q82 130 78 50 Q45 44 12 50Z" fill="url(#lb1)" opacity=".82"/>
+          <path d="M20 60 Q45 55 70 60 M18 90 Q45 83 72 90" stroke="rgba(255,255,255,.07)" stroke-width=".6" fill="none"/>
+          <rect x="25" y="75" width="40" height="5" rx="2.5" fill="url(#lb1)" opacity=".5" stroke="rgba(232,201,107,.4)" stroke-width=".4"/>
+        </svg>
+        <div class="lb-item-label"><div class="lb-item-sub">Couture</div>Vestido Aurora</div>
+      </div>
+      <div class="lb-item">
+        <div class="lb-item-glow"></div>
+        <svg width="65" height="180" viewBox="0 0 65 180" fill="none">
+          <defs><linearGradient id="lb2" x1="0" y1="0" x2="65" y2="180" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#c9a84c" stop-opacity=".9"/><stop offset="50%" stop-color="#e8c96b" stop-opacity=".7"/><stop offset="100%" stop-color="#7a6230" stop-opacity=".5"/></linearGradient><linearGradient id="lb2s" x1="0" y1="0" x2="65" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="rgba(255,255,255,.15)"/><stop offset="100%" stop-color="rgba(0,0,0,.15)"/></linearGradient></defs>
+          <rect x="25" y="4" width="15" height="10" rx="1.5" fill="url(#lb2)" opacity=".9"/>
+          <rect x="27" y="2" width="11" height="6"  rx="1"   fill="url(#lb2)" opacity=".85"/>
+          <rect x="26" y="14" width="13" height="14" rx="1"  fill="url(#lb2)" opacity=".88"/>
+          <rect x="8"  y="28" width="49" height="140" rx="5" fill="url(#lb2)" opacity=".9"/>
+          <rect x="8"  y="28" width="49" height="140" rx="5" fill="url(#lb2s)"/>
+          <rect x="14" y="60" width="37" height="50" rx="2" fill="rgba(13,15,30,.6)" stroke="rgba(201,168,76,.5)" stroke-width=".6"/>
+          <text x="32" y="83" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="16">S</text>
+          <rect x="12" y="33" width="8" height="110" rx="4" fill="rgba(255,255,255,.07)"/>
+        </svg>
+        <div class="lb-item-label"><div class="lb-item-sub">Perfume</div>Aurora Dorada</div>
+      </div>
+      <div class="lb-item">
+        <div class="lb-item-glow"></div>
+        <svg width="100" height="210" viewBox="0 0 100 210" fill="none">
+          <defs><linearGradient id="lb3" x1="0" y1="0" x2="100" y2="210" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8b7ad4" stop-opacity=".8"/><stop offset="60%" stop-color="#c9a84c" stop-opacity=".55"/><stop offset="100%" stop-color="#3a3060" stop-opacity=".7"/></linearGradient></defs>
+          <path d="M15 18 L30 10 L50 22 L70 10 L85 18 L90 200 L10 200 Z" fill="url(#lb3)" opacity=".85"/>
+          <path d="M30 10 L50 22 L50 200" stroke="rgba(255,255,255,.1)" stroke-width=".7" fill="none"/>
+          <path d="M30 10 L20 38 L50 52 L80 38 L70 10" fill="url(#lb3)" opacity=".6"/>
+          <circle cx="50" cy="88"  r="3.5" fill="url(#lb3)" opacity=".8" stroke="rgba(232,201,107,.5)" stroke-width=".5"/>
+          <circle cx="50" cy="112" r="3.5" fill="url(#lb3)" opacity=".8" stroke="rgba(232,201,107,.5)" stroke-width=".5"/>
+        </svg>
+        <div class="lb-item-label"><div class="lb-item-sub">Prêt-à-porter</div>Blazer Soleil</div>
+      </div>
+      <div class="lb-item">
+        <div class="lb-item-glow"></div>
+        <svg width="70" height="185" viewBox="0 0 70 185" fill="none">
+          <defs><linearGradient id="lb4" x1="0" y1="0" x2="70" y2="185" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d4a8c9" stop-opacity=".85"/><stop offset="55%" stop-color="#c9a84c" stop-opacity=".5"/><stop offset="100%" stop-color="#604060" stop-opacity=".72"/></linearGradient></defs>
+          <rect x="25" y="6"  width="20" height="11" rx="1.5" fill="url(#lb4)"/>
+          <rect x="28" y="3"  width="14" height="7"  rx="1"   fill="url(#lb4)" opacity=".85"/>
+          <rect x="26" y="17" width="18" height="16" rx="1"   fill="url(#lb4)" opacity=".88"/>
+          <ellipse cx="35" cy="108" rx="30" ry="70" fill="url(#lb4)" opacity=".88"/>
+          <rect x="16" y="72" width="38" height="50" rx="2" fill="rgba(13,15,30,.58)" stroke="rgba(201,168,76,.47)" stroke-width=".6"/>
+          <text x="35" y="95" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="16">S</text>
+          <ellipse cx="16" cy="108" rx="5" ry="48" fill="rgba(255,255,255,.07)"/>
+        </svg>
+        <div class="lb-item-label"><div class="lb-item-sub">Perfume</div>Iris Eterno</div>
+      </div>
+      <div class="lb-item">
+        <div class="lb-item-glow"></div>
+        <svg width="95" height="205" viewBox="0 0 95 205" fill="none">
+          <defs><linearGradient id="lb5" x1="0" y1="0" x2="95" y2="205" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#e8c96b" stop-opacity=".72"/><stop offset="60%" stop-color="#8b5e3c" stop-opacity=".65"/><stop offset="100%" stop-color="#3c2010" stop-opacity=".82"/></linearGradient></defs>
+          <path d="M5 18 L30 13 L47 30 L65 13 L90 18 L85 200 L10 200 Z" fill="url(#lb5)" opacity=".82"/>
+          <path d="M5 18 L0 70 L28 58 L30 13" fill="url(#lb5)" opacity=".72"/>
+          <path d="M90 18 L95 70 L67 58 L65 13" fill="url(#lb5)" opacity=".72"/>
+          <path d="M47 30 L47 200" stroke="rgba(255,255,255,.1)" stroke-width=".8" fill="none"/>
+          <path d="M38 90 Q47 78 56 90 Q47 102 38 90Z" fill="rgba(232,201,107,.2)" stroke="rgba(232,201,107,.35)" stroke-width=".4"/>
+        </svg>
+        <div class="lb-item-label"><div class="lb-item-sub">Exclusivo</div>Capa Jardín</div>
+      </div>
+      <div class="lb-item">
+        <div class="lb-item-glow"></div>
+        <svg width="65" height="185" viewBox="0 0 65 185" fill="none">
+          <defs><linearGradient id="lb6" x1="0" y1="0" x2="65" y2="185" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#c9a84c" stop-opacity=".7"/><stop offset="45%" stop-color="#8b5e3c" stop-opacity=".7"/><stop offset="100%" stop-color="#3c2010" stop-opacity=".85"/></linearGradient></defs>
+          <rect x="25" y="6"  width="15" height="11" rx="1.5" fill="url(#lb6)"/>
+          <rect x="28" y="3"  width="9"  height="7"  rx="1"   fill="url(#lb6)" opacity=".9"/>
+          <rect x="25" y="17" width="15" height="18" rx="1"   fill="url(#lb6)" opacity=".88"/>
+          <rect x="8"  y="35" width="49" height="140" rx="4"  fill="url(#lb6)" opacity=".9"/>
+          <rect x="15" y="73" width="35" height="56" rx="2" fill="rgba(13,15,30,.6)" stroke="rgba(201,168,76,.47)" stroke-width=".6"/>
+          <text x="32" y="98" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="16">S</text>
+          <rect x="12" y="40" width="7" height="112" rx="3.5" fill="rgba(255,255,255,.07)"/>
+        </svg>
+        <div class="lb-item-label"><div class="lb-item-sub">Gourmand</div>Ámbar Negro</div>
+      </div>
+      <!-- Duplicado para loop continuo -->
+      <div class="lb-item"><div class="lb-item-glow"></div><svg width="90" height="200" viewBox="0 0 90 200" fill="none"><path d="M15 10 Q45 2 75 10 L78 50 Q45 44 12 50 Z" fill="url(#lb1)" opacity=".88"/><path d="M12 50 Q8 130 5 195 L85 195 Q82 130 78 50 Q45 44 12 50Z" fill="url(#lb1)" opacity=".82"/></svg><div class="lb-item-label"><div class="lb-item-sub">Couture</div>Vestido Aurora</div></div>
+      <div class="lb-item"><div class="lb-item-glow"></div><svg width="65" height="180" viewBox="0 0 65 180" fill="none"><rect x="8" y="28" width="49" height="140" rx="5" fill="url(#lb2)" opacity=".9"/><rect x="8" y="28" width="49" height="140" rx="5" fill="url(#lb2s)"/><rect x="14" y="60" width="37" height="50" rx="2" fill="rgba(13,15,30,.6)" stroke="rgba(201,168,76,.5)" stroke-width=".6"/><text x="32" y="83" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="16">S</text></svg><div class="lb-item-label"><div class="lb-item-sub">Perfume</div>Aurora Dorada</div></div>
+      <div class="lb-item"><div class="lb-item-glow"></div><svg width="100" height="210" viewBox="0 0 100 210" fill="none"><path d="M15 18 L30 10 L50 22 L70 10 L85 18 L90 200 L10 200 Z" fill="url(#lb3)" opacity=".85"/></svg><div class="lb-item-label"><div class="lb-item-sub">Prêt-à-porter</div>Blazer Soleil</div></div>
+      <div class="lb-item"><div class="lb-item-glow"></div><svg width="70" height="185" viewBox="0 0 70 185" fill="none"><ellipse cx="35" cy="108" rx="30" ry="70" fill="url(#lb4)" opacity=".88"/><rect x="16" y="72" width="38" height="50" rx="2" fill="rgba(13,15,30,.58)" stroke="rgba(201,168,76,.47)" stroke-width=".6"/><text x="35" y="95" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="16">S</text></svg><div class="lb-item-label"><div class="lb-item-sub">Perfume</div>Iris Eterno</div></div>
+      <div class="lb-item"><div class="lb-item-glow"></div><svg width="95" height="205" viewBox="0 0 95 205" fill="none"><path d="M5 18 L30 13 L47 30 L65 13 L90 18 L85 200 L10 200 Z" fill="url(#lb5)" opacity=".82"/></svg><div class="lb-item-label"><div class="lb-item-sub">Exclusivo</div>Capa Jardín</div></div>
+      <div class="lb-item"><div class="lb-item-glow"></div><svg width="65" height="185" viewBox="0 0 65 185" fill="none"><rect x="8" y="35" width="49" height="140" rx="4" fill="url(#lb6)" opacity=".9"/><rect x="15" y="73" width="35" height="56" rx="2" fill="rgba(13,15,30,.6)" stroke="rgba(201,168,76,.47)" stroke-width=".6"/><text x="32" y="98" text-anchor="middle" dominant-baseline="middle" fill="#e8c96b" font-family="Cormorant Garamond,serif" font-size="16">S</text></svg><div class="lb-item-label"><div class="lb-item-sub">Gourmand</div>Ámbar Negro</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CARACTERÍSTICAS ═══════ -->
+<section class="sec sec-dark">
+  <div class="rv center">
+    <div class="sec-tag">Por qué SUNMOD</div>
+    <h2 class="sec-h">Nuestra <span>Promesa</span></h2>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card rv d1">
+      <svg class="feat-icon" viewBox="0 0 60 60" fill="none">
+        <defs><linearGradient id="fi1" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#e8c96b"/></linearGradient></defs>
+        <circle cx="30" cy="30" r="8" fill="url(#fi1)" opacity=".4"/>
+        <ellipse cx="30" cy="16" rx="5" ry="10" fill="url(#fi1)" opacity=".62" transform="rotate(0 30 30)"/>
+        <ellipse cx="30" cy="16" rx="5" ry="10" fill="url(#fi1)" opacity=".62" transform="rotate(60 30 30)"/>
+        <ellipse cx="30" cy="16" rx="5" ry="10" fill="url(#fi1)" opacity=".62" transform="rotate(120 30 30)"/>
+        <ellipse cx="30" cy="16" rx="5" ry="10" fill="url(#fi1)" opacity=".62" transform="rotate(180 30 30)"/>
+        <ellipse cx="30" cy="16" rx="5" ry="10" fill="url(#fi1)" opacity=".62" transform="rotate(240 30 30)"/>
+        <ellipse cx="30" cy="16" rx="5" ry="10" fill="url(#fi1)" opacity=".62" transform="rotate(300 30 30)"/>
+        <circle cx="30" cy="30" r="5" fill="url(#fi1)"/>
+      </svg>
+      <div class="feat-name">Ingredientes Naturales</div>
+      <p class="feat-desc">Telas y esencias de origen certificado. Nada artificial, nada al azar — solo lo que la naturaleza ofrece en su máxima expresión.</p>
+    </div>
+    <div class="feat-card rv d2">
+      <svg class="feat-icon" viewBox="0 0 60 60" fill="none">
+        <defs><linearGradient id="fi2" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#e8c96b"/></linearGradient></defs>
+        <path d="M30 5 L55 30 L30 55 L5 30 Z" stroke="url(#fi2)" stroke-width="1.2" fill="none"/>
+        <path d="M25 30 Q30 20 35 30 Q30 40 25 30Z" fill="url(#fi2)" opacity=".45"/>
+        <circle cx="30" cy="30" r="5.5" stroke="url(#fi2)" stroke-width="1" fill="none"/>
+      </svg>
+      <div class="feat-name">Alta Artesanía</div>
+      <p class="feat-desc">Cada pieza y cada frasco pasan por manos expertas. Producción limitada, calidad ilimitada. Poseído por pocos, admirado por todos.</p>
+    </div>
+    <div class="feat-card rv d3">
+      <svg class="feat-icon" viewBox="0 0 60 60" fill="none">
+        <defs><linearGradient id="fi3" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#e8c96b"/></linearGradient></defs>
+        <circle cx="30" cy="30" r="22" stroke="url(#fi3)" stroke-width="1.2" fill="none"/>
+        <path d="M30 8 L30 52M8 30 L52 30" stroke="url(#fi3)" stroke-width=".6" opacity=".4"/>
+        <circle cx="30" cy="30" r="4" fill="url(#fi3)"/>
+      </svg>
+      <div class="feat-name">Envío Guatemala</div>
+      <p class="feat-desc">Entrega a domicilio en toda Guatemala. Precios siempre en Quetzales. Empaque de lujo incluido en cada pedido.</p>
+    </div>
+    <div class="feat-card rv d4">
+      <svg class="feat-icon" viewBox="0 0 60 60" fill="none">
+        <defs><linearGradient id="fi4" x1="0" y1="0" x2="60" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#e8c96b"/></linearGradient></defs>
+        <path d="M30 8 Q48 8 48 28 Q48 48 30 52 Q12 48 12 28 Q12 8 30 8Z" stroke="url(#fi4)" stroke-width="1.2" fill="none"/>
+        <path d="M22 28 L28 34 L38 22" stroke="url(#fi4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="feat-name">Garantía Total</div>
+      <p class="feat-desc">30 días de garantía en ropa y 60 en perfumes. Si no estás completamente satisfecha, te devolvemos cada quetzal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TESTIMONIOS ═══════ -->
+<section id="testi" class="sec">
+  <div class="rv center">
+    <div class="sec-tag">Lo que dicen</div>
+    <h2 class="sec-h center">Voces que nos <span>Inspiran</span></h2>
+  </div>
+  <div class="test-wrap rv">
+    <div class="test-track" id="tt">
+      <div class="test-item">
+        <p class="test-q">"El vestido Aurora que pedí llegó perfectamente empacado y supera todo lo que vi en fotos. La calidad es increíble y el precio en quetzales es justo. SUNMOD es orgullo guatemalteco."</p>
+        <div class="test-author">— Ana Lucía M., Ciudad de Guatemala</div>
+        <div class="test-stars">★★★★★</div>
+      </div>
+      <div class="test-item">
+        <p class="test-q">"Aurora Dorada es mi perfume favorito de todos los tiempos. Dura todo el día, la gente siempre pregunta qué llevo puesto. Me lo regalé y fue la mejor decisión de mi vida."</p>
+        <div class="test-author">— Sofía V., Quetzaltenango</div>
+        <div class="test-stars">★★★★★</div>
+      </div>
+      <div class="test-item">
+        <p class="test-q">"Compré el Blazer Soleil y el perfume Ámbar Negro juntos. La combinación es perfecta — SUNMOD entiende que la moda y el aroma van de la mano. Esperaré cada nueva colección."</p>
+        <div class="test-author">— Roberto P., Antigua Guatemala</div>
+        <div class="test-stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+  <div class="test-dots rv">
+    <div class="test-dot on"  data-i="0"></div>
+    <div class="test-dot"     data-i="1"></div>
+    <div class="test-dot"     data-i="2"></div>
+  </div>
+</section>
+
+<!-- ═══════ NEWSLETTER ═══════ -->
+<section id="nl">
+  <div class="rv">
+    <div class="sec-tag" style="justify-content:center">Club Exclusivo</div>
+    <h2 class="nl-title">Únete al <span style="background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Mundo SUNMOD</span></h2>
+    <p class="nl-sub">Acceso anticipado · Muestras gratis · Eventos privados · Descuentos en Quetzales</p>
+    <form class="nl-form" onsubmit="doNL(event)">
+      <input type="email" placeholder="Tu correo electrónico" id="nlE" required/>
+      <button type="submit">Unirme</button>
+    </form>
+    <div id="nl-msg"></div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="f-top">
+    <div>
+      <div class="f-logo-row">
+        <img src="logo.png" alt="SUNMOD"/>
+        <span>SUNMOD</span>
+      </div>
+      <p class="f-about">Moda y perfumes de alta distinción con alma guatemalteca. Arte que se lleva puesto y se respira.</p>
+    </div>
+    <div class="f-col">
+      <div class="f-col-t">Moda</div>
+      <ul>
+        <li><a href="#">Vestidos</a></li>
+        <li><a href="#">Blazers</a></li>
+        <li><a href="#">Conjuntos</a></li>
+        <li><a href="#">Novedades</a></li>
+        <li><a href="#">Outlet</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <div class="f-col-t">Perfumes</div>
+      <ul>
+        <li><a href="#">Aurora Dorada</a></li>
+        <li><a href="#">Noche Botánica</a></li>
+        <li><a href="#">Jardín Solar</a></li>
+        <li><a href="#">Iris Eterno</a></li>
+        <li><a href="#">Ámbar Negro</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <div class="f-col-t">Ayuda</div>
+      <ul>
+        <li><a href="#">Pedidos</a></li>
+        <li><a href="#">Envíos Guatemala</a></li>
+        <li><a href="#">Devoluciones</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <div class="f-copy">© 2026 SUNMOD Guatemala · Todos los derechos reservados · Precios en Quetzales (Q)</div>
+    <div class="f-socs">
+      <a href="#" class="f-s">IG</a>
+      <a href="#" class="f-s">FB</a>
+      <a href="#" class="f-s">TK</a>
+      <a href="#" class="f-s">PT</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ SCRIPTS ═══════ -->
+<script>
+/* LOADER */
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('out'),2400);
+});
+
+/* CURSOR (solo desktop) */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+if(cur){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  (function loop(){
+    rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+    cur.style.left=mx+'px';cur.style.top=my+'px';
+    ring.style.left=rx+'px';ring.style.top=ry+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,button,.card,.feat-card,.test-dot').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='24px';cur.style.height='24px';ring.style.transform='translate(-50%,-50%) scale(1.7)'});
+    el.addEventListener('mouseleave',()=>{cur.style.width='';cur.style.height='';ring.style.transform=''});
+  });
+}
+
+/* NAVBAR SCROLL */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>60));
+
+/* MENU MÓVIL */
+function toggleMenu(){
+  const h=document.getElementById('ham'),m=document.getElementById('mobileMenu');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+
+/* PARTÍCULAS */
+const hero=document.getElementById('hero');
+for(let i=0;i<18;i++){
+  const p=document.createElement('div');
+  p.className='ptcl';
+  const s=Math.random()*3.5+.8;
+  p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:${Math.random()*30}%;--tx:${(Math.random()-.5)*260}px;--ty:${-(Math.random()*260+60)}px;animation-duration:${Math.random()*8+6}s;animation-delay:${Math.random()*7}s`;
+  hero.appendChild(p);
+}
+
+/* REVEAL */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>ro.observe(el));
+
+/* CONTADORES */
+const co=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const t=+e.target.dataset.t;let c=0;
+    const iv=setInterval(()=>{c=Math.min(c+t/42,t);e.target.textContent=Math.floor(c);if(c>=t)clearInterval(iv)},40);
+    co.unobserve(e.target);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-t]').forEach(el=>co.observe(el));
+
+/* TESTIMONIOS */
+const tt=document.getElementById('tt');
+const dots=document.querySelectorAll('.test-dot');
+let idx=0;
+function goTo(i){
+  idx=(i+3)%3;
+  tt.style.transform=`translateX(-${idx*100}%)`;
+  dots.forEach((d,j)=>d.classList.toggle('on',j===idx));
+}
+dots.forEach(d=>d.addEventListener('click',()=>goTo(+d.dataset.i)));
+setInterval(()=>goTo(idx+1),5500);
+
+/* ESTRELLAS HERO */
+const starsEl=document.getElementById('heroStars');
+if(starsEl){
+  for(let i=0;i<55;i++){
+    const s=document.createElement('div');
+    s.className='hero-star';
+    const sz=Math.random()*2.2+.4;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${Math.random()*4+2.5}s;animation-delay:${Math.random()*5}s`;
+    starsEl.appendChild(s);
+  }
+}
+/* LÍNEAS DECORATIVAS QUOTE */
+const vbEl=document.getElementById('vbLines');
+if(vbEl){
+  for(let i=0;i<18;i++){
+    const l=document.createElement('div');
+    const horiz=Math.random()>.5;
+    l.style.cssText=`position:absolute;background:rgba(201,168,76,.04);${horiz?`width:${Math.random()*30+10}%;height:1px;top:${Math.random()*100}%;left:${Math.random()*70}%`:`height:${Math.random()*30+10}%;width:1px;left:${Math.random()*100}%;top:${Math.random()*70}%`}`;
+    vbEl.appendChild(l);
+  }
+}
+
+/* NEWSLETTER */
+function doNL(e){
+  e.preventDefault();
+  const m=document.getElementById('nl-msg');
+  m.textContent='✦ Bienvenida al mundo SUNMOD — revisa tu correo';
+  m.style.opacity='1';
+  document.getElementById('nlE').value='';
+  setTimeout(()=>m.style.opacity='0',5000);
+}
+</script>
+</body>
+</html>
